@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Theo dõi đơn #{{ order.id }} - BookStore{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 1rem;">Theo dõi đơn hàng #{{ order.id }}</h1>
+<p style="color: #7f8c8d; margin-bottom: 1.5rem;">Mã vận đơn: <strong>{{ tracking_number }}</strong></p>
+
+<div style="max-width: 500px;">
+    <div style="border-left: 3px solid #3498db; padding-left: 1.5rem; position: relative;">
+        {% for dt, title, location in events %}
+        <div style="margin-bottom: 1.5rem; position: relative;">
+            <span style="position: absolute; left: -1.5rem; width: 12px; height: 12px; background: #3498db; border-radius: 50%; top: 0.2rem;"></span>
+            <p style="font-weight: bold; margin-bottom: 0.25rem;">{{ title }}</p>
+            <p style="color: #7f8c8d; font-size: 0.9rem;">{{ location }}</p>
+            <p style="color: #95a5a6; font-size: 0.85rem;">{{ dt|date:"d/m/Y H:i" }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<p style="margin-top: 2rem;">
+    <a href="{% url 'order_detail' order.id %}" class="btn">← Quay lại đơn hàng</a>
+    <a href="{% url 'profile' %}" style="margin-left: 0.5rem;">Hồ sơ</a>
+</p>
+{% endblock %}

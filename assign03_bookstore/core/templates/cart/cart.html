@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Giỏ hàng - BookStore{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 1.5rem;">Giỏ hàng</h1>
+
+{% if cart_items %}
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+    <thead>
+        <tr style="background: #ecf0f1; text-align: left;">
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Sách</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Giá</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Số lượng</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Thành tiền</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ item.book.title }}</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ item.book.price|floatformat:0 }} đ</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">
+                <span style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <a href="?qty_down={{ item.id }}" style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #ecf0f1; color: #333; text-decoration: none; border-radius: 4px; font-weight: bold;">−</a>
+                    <span style="min-width: 2rem; text-align: center;">{{ item.quantity }}</span>
+                    <a href="?qty_up={{ item.id }}" style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: #ecf0f1; color: #333; text-decoration: none; border-radius: 4px; font-weight: bold;">+</a>
+                </span>
+            </td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{% widthratio item.book.price 1 item.quantity %} đ</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">
+                <a href="?remove={{ item.id }}" style="color: #e74c3c;">Xóa</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p style="font-weight: bold; margin-bottom: 1rem;">Tổng: {{ total|floatformat:0 }} đ</p>
+<a href="{% url 'checkout' %}" class="btn btn-success">Thanh toán</a>
+{% else %}
+<p style="color: #7f8c8d;">Giỏ hàng trống. <a href="{% url 'home' %}">Mua sắm ngay</a></p>
+{% endif %}
+{% endblock %}

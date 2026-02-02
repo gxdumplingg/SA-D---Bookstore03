@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập - BookStore{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 3rem auto;">
+    <h1 style="margin-bottom: 1.5rem;">Đăng nhập</h1>
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+        <div style="margin-bottom: 1rem;">
+            <label for="username" style="display: block; margin-bottom: 0.3rem;">Tên đăng nhập</label>
+            <input type="text" id="username" name="username" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <label for="password" style="display: block; margin-bottom: 0.3rem;">Mật khẩu</label>
+            <input type="password" id="password" name="password" required
+                   style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        <button type="submit" class="btn">Đăng nhập</button>
+        <a href="{% url 'register' %}" style="margin-left: 1rem;">Chưa có tài khoản? Đăng ký</a>
+    </form>
+</div>
+{% endblock %}

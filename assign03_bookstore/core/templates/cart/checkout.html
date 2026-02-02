@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Thanh toán - BookStore{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 1.5rem;">Thanh toán</h1>
+
+{% if cart_items %}
+<form method="post" action="{% url 'checkout' %}">
+    {% csrf_token %}
+    <div style="margin-bottom: 1.5rem;">
+        <label style="display: block; margin-bottom: 0.5rem;">Ghi chú đơn hàng</label>
+        <textarea name="note" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+    </div>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+        <thead>
+            <tr style="background: #ecf0f1;">
+                <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left;">Sách</th>
+                <th style="padding: 0.75rem; border: 1px solid #ddd;">Số lượng</th>
+                <th style="padding: 0.75rem; border: 1px solid #ddd;">Đơn giá</th>
+                <th style="padding: 0.75rem; border: 1px solid #ddd;">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ item.book.title }}</td>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ item.quantity }}</td>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ item.book.price|floatformat:0 }} đ</td>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">{% widthratio item.book.price 1 item.quantity %} đ</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem;">Tổng cộng: {{ total|floatformat:0 }} đ</p>
+    <button type="submit" class="btn btn-success">Xác nhận đặt hàng</button>
+</form>
+{% else %}
+<p>Giỏ hàng trống. <a href="{% url 'cart' %}">Quay lại giỏ hàng</a></p>
+{% endif %}
+{% endblock %}

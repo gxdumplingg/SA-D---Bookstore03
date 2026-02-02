@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Trang chủ - BookStore{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 2rem 0;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Chào mừng đến BookStore</h1>
+    <p style="color: #7f8c8d; margin-bottom: 2rem;">Khám phá sách hay, ưu đãi hấp dẫn</p>
+    <a href="{% url 'cart' %}" class="btn">Xem giỏ hàng</a>
+</div>
+
+<form method="get" action="{% url 'home' %}" style="margin-bottom: 1.5rem; display: flex; gap: 0.5rem; max-width: 400px;">
+    <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Tìm sách theo tên..."
+           style="flex: 1; padding: 0.5rem 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+    <button type="submit" class="btn">Tìm kiếm</button>
+</form>
+
+<section style="margin-top: 2rem;">
+    <h2 style="margin-bottom: 1rem;">Sách nổi bật {% if books %}({{ books|length }} sách){% endif %}</h2>
+    {% if books %}
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem;">
+        {% for book in books %}
+        <div class="book-card" style="border: 1px solid #ddd; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; overflow: hidden;">
+            {% with cover=book.images.first %}
+            <img src="{% if cover %}{{ cover.url }}{% else %}https://placehold.co/200x300/e2e8f0/64748b?text=S%C3%A1ch{% endif %}"
+                 alt="{{ book.title }}" style="width: 100%; height: 280px; object-fit: cover; border-radius: 4px; flex-shrink: 0;"
+                 loading="lazy">
+            {% endwith %}
+            <h3 style="font-size: 1rem; margin: 0.5rem 0;">{{ book.title }}</h3>
+            <p style="color: #e74c3c; font-weight: bold; margin-bottom: 0.5rem;">
+                {% if book.price > 0 %}{{ book.price|floatformat:0 }} đ{% else %}Liên hệ{% endif %}
+            </p>
+            <button type="button" class="btn btn-add-cart" data-book-id="{{ book.id }}" style="margin-top: auto; width: 100%;">
+                Thêm vào giỏ
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="color: #7f8c8d;">Chưa có sách. <a href="{% url 'admin:core_book_add' %}">Thêm sách qua Admin</a></p>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.btn-add-cart').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var bookId = this.getAttribute('data-book-id');
+            if (!bookId) return;
+            fetch('{% url "cart_add_ajax" %}?add=' + bookId, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    alert('Đã thêm vào giỏ!');
+                } else {
+                    alert(data.message || 'Cần đăng nhập để thêm vào giỏ.');
+                }
+            })
+            .catch(function() { alert('Có lỗi xảy ra.'); });
+        });
+    });
+});
+</script>
+{% endblock %}

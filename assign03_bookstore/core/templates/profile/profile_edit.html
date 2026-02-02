@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Cập nhật thông tin - BookStore{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 1.5rem;">Cập nhật thông tin</h1>
+
+<form method="post" action="{% url 'profile_edit' %}" style="max-width: 400px;">
+    {% csrf_token %}
+    <div style="margin-bottom: 1rem;">
+        <label for="fullname" style="display: block; margin-bottom: 0.3rem;">Họ tên</label>
+        <input type="text" id="fullname" name="fullname" value="{{ profile_user.fullname|default:'' }}"
+               style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required>
+    </div>
+    <div style="margin-bottom: 1rem;">
+        <label for="email" style="display: block; margin-bottom: 0.3rem;">Email</label>
+        <input type="email" id="email" name="email" value="{{ profile_user.email|default:'' }}"
+               style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required>
+    </div>
+    <div style="margin-bottom: 1rem;">
+        <label for="date_of_birth" style="display: block; margin-bottom: 0.3rem;">Ngày sinh</label>
+        <input type="date" id="date_of_birth" name="date_of_birth"
+               value="{{ profile_user.date_of_birth|date:'Y-m-d'|default:'' }}"
+               style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+    <div style="margin-bottom: 1rem;">
+        <label style="display: block; margin-bottom: 0.3rem;">Giới tính</label>
+        <select name="gender" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            <option value="">— Chọn —</option>
+            <option value="1" {% if profile_user.gender == True %}selected{% endif %}>Nam</option>
+            <option value="0" {% if profile_user.gender == False %}selected{% endif %}>Nữ</option>
+        </select>
+    </div>
+    <button type="submit" class="btn">Lưu thay đổi</button>
+    <a href="{% url 'profile' %}" style="margin-left: 0.5rem;">Hủy</a>
+</form>
+{% endblock %}

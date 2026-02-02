@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookStore{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; color: #333; }
+        body { display: flex; flex-direction: column; min-height: 100vh; }
+        .header { background: #2c3e50; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .header a { color: white; text-decoration: none; margin-left: 1.5rem; }
+        .header a:hover { text-decoration: underline; }
+        .main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; flex: 1; width: 100%; }
+        .footer { background: #34495e; color: #bdc3c7; text-align: center; padding: 1.5rem; margin-top: auto; flex-shrink: 0; }
+        .btn { display: inline-block; padding: 0.5rem 1.5rem; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; }
+        .btn:hover { background: #2980b9; }
+        .btn-success { background: #27ae60; }
+        .btn-success:hover { background: #219a52; }
+        .messages { margin-bottom: 1rem; }
+        .message { padding: 0.75rem; border-radius: 4px; margin-bottom: 0.5rem; }
+        .message.error { background: #fadbd8; color: #c0392b; }
+        .message.success { background: #d5f4e6; color: #27ae60; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="header">
+        <a href="{% url 'home' %}">BookStore</a>
+        <nav>
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'cart' %}">Giỏ hàng</a>
+                <a href="{% url 'orders' %}">Đơn hàng</a>
+                <a href="{% url 'logout' %}">Đăng xuất</a>
+            {% else %}
+                <a href="{% url 'login' %}">Đăng nhập</a>
+                <a href="{% url 'register' %}">Đăng ký</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="main">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 BookStore - Assign03</p>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

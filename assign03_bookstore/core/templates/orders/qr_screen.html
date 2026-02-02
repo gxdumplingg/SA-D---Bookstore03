@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}QR Thanh toán - BookStore{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 2rem;">
+    <h1 style="margin-bottom: 1rem;">Mã QR thanh toán</h1>
+    <p style="color: #7f8c8d; margin-bottom: 1.5rem;">Quét mã QR để thanh toán đơn hàng #{{ order.id }}</p>
+
+    <div style="background: white; padding: 2rem; display: inline-block; border: 1px solid #ddd; border-radius: 8px; min-width: 256px; min-height: 256px;">
+        {% if qr_b64 %}
+        <img src="data:image/png;base64,{{ qr_b64 }}" alt="QR Code" style="width: 256px; height: 256px; display: block;">
+        {% elif qr_img_url %}
+        <img src="{{ qr_img_url }}" alt="QR Code" style="width: 256px; height: 256px; display: block;">
+        {% else %}
+        <p style="color: #7f8c8d; line-height: 256px;">QR lỗi</p>
+        {% endif %}
+    </div>
+
+    <p style="margin-top: 1.5rem; font-weight: bold;">Số tiền: {{ total|floatformat:0 }} đ</p>
+
+    <p style="margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">(Giả lập: nhấn nút bên dưới để xác nhận thanh toán)</p>
+    <a href="{% url 'order_qr_confirm' order.id %}" class="btn btn-success" style="margin-top: 0.5rem;">✓ Giả lập quét thành công</a>
+
+    <p style="margin-top: 1.5rem;"><a href="{% url 'order_detail' order.id %}" class="btn">← Quay lại đơn hàng</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Đơn hàng của tôi - BookStore{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 1.5rem;">Đơn hàng của tôi</h1>
+
+{% if orders %}
+<table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background: #ecf0f1;">
+            <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left;">Mã đơn</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Ngày đặt</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Trạng thái</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;"></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">#{{ order.id }}</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ order.order_date|date:"d/m/Y H:i" }}</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ order.status }}</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">
+                <a href="{% url 'order_detail' order.id %}">Chi tiết</a>
+                <span style="margin: 0 0.25rem;">|</span>
+                <a href="{% url 'order_tracking' order.id %}">Theo dõi</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="color: #7f8c8d;">Chưa có đơn hàng. <a href="{% url 'home' %}">Mua sắm ngay</a></p>
+{% endif %}
+{% endblock %}

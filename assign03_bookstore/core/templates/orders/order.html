@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Đơn hàng #{{ order.id }} - BookStore{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 1.5rem;">Xác nhận đơn hàng #{{ order.id }}</h1>
+
+<div style="margin-bottom: 2rem;">
+    <p><strong>Ngày đặt:</strong> {{ order.order_date|date:"d/m/Y H:i" }}</p>
+    <p><strong>Trạng thái:</strong> {{ order.status }}</p>
+    {% if order.note %}<p><strong>Ghi chú:</strong> {{ order.note }}</p>{% endif %}
+</div>
+
+<table style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr style="background: #ecf0f1;">
+            <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left;">Sách</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Số lượng</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Đơn giá</th>
+            <th style="padding: 0.75rem; border: 1px solid #ddd;">Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for detail in order.details.all %}
+        <tr>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ detail.book.title }}</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ detail.quantity }}</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ detail.unit_price|floatformat:0 }} đ</td>
+            <td style="padding: 0.75rem; border: 1px solid #ddd;">{% widthratio detail.unit_price 1 detail.quantity %} đ</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p style="font-weight: bold; margin-top: 1rem;">Tổng: {{ total|floatformat:0 }} đ</p>
+
+{% if order.id %}
+{% if order.status|upper != "PAID" %}
+<a href="{% url 'order_qr' order.id %}" class="btn btn-success" style="margin-top: 1rem;">Thanh toán bằng QR</a>
+{% else %}
+<p style="color: #27ae60; margin-top: 1rem;">✓ Đã thanh toán</p>
+<a href="{% url 'order_tracking' order.id %}" class="btn" style="margin-top: 0.5rem;">Theo dõi đơn hàng</a>
+{% endif %}
+{% endif %}
+<a href="{% url 'orders' %}" style="margin-left: 0.5rem;">← Danh sách đơn hàng</a>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Profile - BookStore{% endblock %}
+
+{% block content %}
+<h1 style="margin-bottom: 1.5rem;">Hồ sơ của tôi</h1>
+
+<div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+    <a href="{% url 'profile_edit' %}" class="btn">Cập nhật thông tin</a>
+</div>
+
+<section style="margin-bottom: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+    <h2 style="margin-bottom: 1rem;">Thông tin cá nhân</h2>
+    <p><strong>Họ tên:</strong> {{ profile_user.fullname|default:"—" }}</p>
+    <p><strong>Email:</strong> {{ profile_user.email|default:"—" }}</p>
+    <p><strong>Tên đăng nhập:</strong> {{ profile_user.username }}</p>
+    <p><strong>Ngày sinh:</strong> {{ profile_user.date_of_birth|date:"d/m/Y"|default:"—" }}</p>
+    <p><strong>Giới tính:</strong> {% if profile_user.gender == True %}Nam{% elif profile_user.gender == False %}Nữ{% else %}—{% endif %}</p>
+    {% if customer %}
+    <p><strong>Điểm tích lũy:</strong> {{ customer.loyalty_point }}</p>
+    <p><strong>Hạng thành viên:</strong> {{ customer.membership_level|default:"—" }}</p>
+    {% endif %}
+</section>
+
+<section style="margin-bottom: 2rem;">
+    <h2 style="margin-bottom: 1rem;">Đơn hàng &amp; Lịch sử mua hàng</h2>
+    {% if orders %}
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #ecf0f1;">
+                <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left;">Mã đơn</th>
+                <th style="padding: 0.75rem; border: 1px solid #ddd;">Ngày đặt</th>
+                <th style="padding: 0.75rem; border: 1px solid #ddd;">Trạng thái</th>
+                <th style="padding: 0.75rem; border: 1px solid #ddd;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">#{{ order.id }}</td>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ order.order_date|date:"d/m/Y H:i" }}</td>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">{{ order.status }}</td>
+                <td style="padding: 0.75rem; border: 1px solid #ddd;">
+                    <a href="{% url 'order_detail' order.id %}">Chi tiết</a>
+                    <span style="margin: 0 0.25rem;">|</span>
+                    <a href="{% url 'order_tracking' order.id %}">Theo dõi đơn</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p style="margin-top: 0.5rem;"><a href="{% url 'orders' %}">Xem tất cả đơn hàng →</a></p>
+    {% else %}
+    <p style="color: #7f8c8d;">Chưa có đơn hàng. <a href="{% url 'home' %}">Mua sắm ngay</a></p>
+    {% endif %}
+</section>
+{% endblock %}
